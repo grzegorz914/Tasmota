@@ -5517,14 +5517,9 @@ miel_hvac_web_panel(struct miel_hvac_softc *sc)
 	 * real CN105 position-change request is positively rejected by read-back.
 	 * I-See remains separately gated as before. */
 	if (sc->sc_has_widevane)
-	{
-				   
-				
+	{			
 		uint8_t vhcur = wv_isee ? MIEL_HVAC_SETTINGS_WIDEVANE_ISEE
 			: (set->widevane & MIEL_HVAC_SETTINGS_WIDEVANE_MASK);
-
-												   
-												  
 
 		miel_hvac_web_select("Vane horizontal", "hvh", MIEL_HVAC_WEBARG_VANEH,
 			miel_hvac_widevane_map, nitems(miel_hvac_widevane_map),
@@ -6054,9 +6049,6 @@ miel_hvac_hass_discovery(struct miel_hvac_softc *sc)
 	bool fan_auto_capable = !caps_valid || sc->sc_caps.cap_fan_auto;
 	bool fan_quiet_capable = fan_count_known && (fan_count >= 5);
 	uint8_t max_numbered_fan = fan_count_known ? ((fan_count > 4) ? 4 : fan_count) : 4;
-																								 
-																											 
-																									   
 
 	/* Build the Home Assistant fan mode list from the capabilities reported
 	 * by the indoor unit. Auto is included only when cap_fan_auto is set;
